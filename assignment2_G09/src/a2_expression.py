@@ -120,7 +120,34 @@ class ExpressionDataset:
         Raises:
             ValueError: if min_samples is below 1 or above the number of samples, or no gene passes.
         """
-        raise NotImplementedError("TODO: implement filter_genes")
+        if self.scale != "raw":
+            raise ValueError("filter_genes needs scale 'raw'")
+
+        n_samples = len(self.samples)
+        if min_samples < 1 or min_samples > n_samples:
+            raise ValueError(f"min_samples must be between 1 and {n_samples}")
+
+        m = self.matrix()
+        totals = m.sum(axis=0, keepdims=True)
+
+        if np.any(totals == 0):
+            raise ValueError("filter_genes cannot handle a sample with total count 0")
+
+        cpm_matrix = (m / totals) * CPM_FACTOR
+        mask = (cpm_matrix >= min_cpm).sum(axis=1) >= min_samples
+
+        if not np.any(mask):
+            raise ValueError("no gene passes the filter")
+
+        kept_genes = [gene for gene, keep in zip(self.genes, mask, strict=True) if keep]
+        kept_values = m[mask, :]
+
+        src = self.table
+        table = pd.DataFrame(kept_values.T, columns=kept_genes)
+        table.insert(0, "sample", self.samples)
+        table.insert(1, "condition", src["condition"].tolist())
+
+        return ExpressionDataset(table, scale="raw", cleaning_log=self.cleaning_log)
 
     def with_metadata(self, metadata: pd.DataFrame) -> pd.DataFrame:
         """Merge sample metadata onto the table (one row per sample on both sides).
@@ -131,7 +158,16 @@ class ExpressionDataset:
             ValueError: if metadata has no 'sample' column, repeats a sample id, or lacks a
                 sample of the dataset.
         """
-        raise NotImplementedError("TODO: implement with_metadata")
+        if "sample" not in metadata.columns:
+            raise ValueError("metadata has no 'sample' column")
+        if metadata["sample"].duplicated().any():
+            raise ValueError("metadata repeats a sample id")
+
+        missing = set(self.samples) - set(metadata["sample"])
+        if missing:
+            raise ValueError(f"metadata lacks a sample of the dataset: {missing}")
+
+        return self.table.merge(metadata, on="sample", how="left", validate="one_to_one")
 
     def group_summary(
         self, by: str = "condition", metadata: pd.DataFrame | None = None
@@ -144,7 +180,27 @@ class ExpressionDataset:
         Raises:
             ValueError: if `by` cannot be found.
         """
-        raise NotImplementedError("TODO: implement group_summary")
+        df = self.table
+        if by not in df.columns:
+            if metadata is None:
+                raise ValueError(f"cannot find '{by}' in table or metadata")
+            df = self.with_metadata(metadata)
+
+        if by not in df.columns:
+            raise ValueError(f"cannot find '{by}' in table or metadata")
+
+        genes = self.genes
+        grouped = df.groupby(by, sort=True)
+        mean = grouped[genes].mean()
+        std = grouped[genes].std(ddof=1)
+        count = grouped[genes].count()
+
+        out = pd.DataFrame({by: mean.index.to_numpy()})
+        for gene in genes:
+            out[f"{gene}_mean"] = mean[gene].to_numpy()
+            out[f"{gene}_std"] = std[gene].to_numpy()
+            out[f"{gene}_count"] = count[gene].to_numpy()
+        return out.reset_index(drop=True)
 
     def rank_genes(self, top_n: int | None = None) -> pd.DataFrame:
         """Rank genes by |Welch t| (treated versus control), largest first, ties by gene name.
@@ -173,7 +229,25 @@ def counts_to_dataset(counts: pd.DataFrame) -> ExpressionDataset:
     Raises:
         ValueError: if the 'gene' column is missing or a gene name does not start with GENE_PREFIX.
     """
-    raise NotImplementedError("TODO: implement counts_to_dataset")
+    if "gene" not in counts.columns:
+        raise ValueError("counts table has no 'gene' column")
+
+    gene_list = counts["gene"].astype(str).tolist()
+    if not all(gene.startswith(GENE_PREFIX) for gene in gene_list):
+        raise ValueError("all gene names must start with 'gene_'")
+
+    sample_columns = counts.columns[1:]
+    num_samples = len(sample_columns)
+    num_control = num_samples // 2
+
+    conditions = ["control"] * num_control + ["treated"] * (num_samples - num_control)
+    values = counts[sample_columns].to_numpy(dtype=float).T
+
+    table = pd.DataFrame(values, columns=gene_list)
+    table.insert(0, "sample", sample_columns)
+    table.insert(1, "condition", conditions)
+
+    return ExpressionDataset(table, scale="raw")
 
 
 def export_ranking(ranking: pd.DataFrame, path, decimals: int = 4) -> Path:

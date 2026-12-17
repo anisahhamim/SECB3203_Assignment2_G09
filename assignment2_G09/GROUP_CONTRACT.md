@@ -49,6 +49,6 @@ explain every line, and signs the log and this contract. We never give an AI too
 ## 8. Signatures
 
 - Signed: <full name>, <matric number>, <date>
-- Signed: <full name>, <matric number>, <date>
+- Signed: FAKHIRA ANISA BINTI MOHD RADZI, A24CS0070, 18 Dec 2026
 - Signed: <full name>, <matric number>, <date>
 - Signed: <full name>, <matric number>, <date>
