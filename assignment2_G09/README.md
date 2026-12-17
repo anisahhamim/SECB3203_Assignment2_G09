@@ -14,48 +14,67 @@
 
 ## Set up
 
-```
+```bash
 python -m venv .venv
-<activate command for your system>
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+# macOS / Linux
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ## Run
 
-<Write the exact command. The course command is: python src/a2_expression.py data results>
-<List the files that appear in results/ and say what each one contains.>
+```bash
+python src/a2_expression.py data results
+```
+
+Files written to `results/`:
+- `cleaned_expression.csv`: The validated and cleaned expression dataset produced from `data/expression_raw.csv`.
+- `group_summary.csv`: Per-condition mean, sample standard deviation (`ddof=1`), and sample count for every gene.
+- `group_summary_batch.csv`: Per-batch mean, sample standard deviation (`ddof=1`), and sample count after merging `data/sample_metadata.csv`.
+- `ranking_expression.csv`: Top genes from the expression dataset ranked by `|Welch t|` with `mean_treated`, `mean_control`, `log2_fold_change`, and `t_stat`.
+- `ranking_counts.csv`: Top genes from the filtered and log2(CPM) count matrix ranked by `|Welch t|`.
+- `counts_zscore.csv`: Gene-wise z-score standardized matrix (`ddof=0`) of the filtered and log2(CPM) counts.
 
 ## Test and lint
 
-```
+```bash
 python -m pytest
 ruff check src
 ```
-
 ## Our parameters
 
-Our pseudocount, min_cpm, min_samples and top_n are in data/params.json (<write the values here>).
-They are read by main() and passed to the methods; they are not typed into the methods.
+Our `pseudocount`, `min_cpm`, `min_samples`, and `top_n` are in `data/params.json` (`pseudocount`: <value>, `min_cpm`: <value>, `min_samples`: <value>, `top_n`: <value>).
+They are read by `main()` via `load_params()` and passed to the methods; they are not typed into the methods.
 
 ## Design
 
-<Two or three sentences: why ExpressionDataset never changes its data, which methods return a new object, and
-which parts use NumPy and which use pandas.>
+`ExpressionDataset` never mutates its internal `_table` so that callers cannot accidentally corrupt data shared across pipeline steps; the constructor copies the input DataFrame, the `.table` property returns a copy, and `.matrix()` returns a copied NumPy array. Transformation and filtering methods (`cpm`, `log2`, `zscore`, and `filter_genes`) return a new `ExpressionDataset` instance while preserving the original object. Table cleaning, validation, metadata merging, group summaries, and CSV I/O use **pandas**, while matrix calculations (`cpm`, `log2`, `zscore`, `filter_genes` CPM thresholding, and Welch's t-statistic in `rank_genes`) use **NumPy**.
+
+## Design
+
+`ExpressionDataset` never mutates its internal `_table` so that callers cannot accidentally corrupt data shared across pipeline steps; the constructor copies the input DataFrame, the `.table` property returns a copy, and `.matrix()` returns a copied NumPy array. Transformation and filtering methods (`cpm`, `log2`, `zscore`, and `filter_genes`) return a new `ExpressionDataset` instance while preserving the original object. Table cleaning, validation, metadata merging, group summaries, and CSV I/O use **pandas**, while matrix calculations (`cpm`, `log2`, `zscore`, `filter_genes` CPM thresholding, and Welch's t-statistic in `rank_genes`) use **NumPy**.
 
 ## Results and interpretation
 
-<Link to docs/interpretation.md and give the top gene of your counts ranking in one sentence.>
+See [docs/interpretation.md](docs/interpretation.md) for the full analysis. The top-ranked gene in `results/ranking_counts.csv` is <gene_name> (<one-sentence summary of its direction/fold change/t-stat>).
 
 ## Limitations
 
-<At least two honest limitations, for example: four samples per group, synthetic data, no p-values.>
+- All expression and count tables are synthetic teaching data and do not represent a real biological experiment.
+- The sample size per condition is small, which limits statistical power and makes variance estimates sensitive to outliers.
+- Genes are ranked by Welch's t-statistic and log2 fold change only; no p-values or multiple-testing corrections (such as FDR) are computed.
 
 ## Who did what
 
 | Member | Main contributions | Commits |
 |---|---|---|
-| <name> | <files or methods> | <number> |
+| Nur Anisah Solehah Binti Mohd Hamim | `gene_columns`, `clean_expression`, `ExpressionDataset` validation/properties/`matrix`/`to_csv`, `export_ranking`, Member 1 unit tests, `GROUP_CONTRACT.md`, `AI_USE_LOG.md` | <number> |
+| Fakhira Anisa | `with_metadata`, `group_summary`, `counts_to_dataset`, `filter_genes`, Member 2 unit tests | <number> |
+| <Member 3 name> | `cpm`, `log2`, `zscore`, `rank_genes`, Member 3 unit tests | <number> |
+| <Member 4 name> | Pipeline execution (`results/`), `docs/interpretation.md`, final `README.md` | <number> |
 
 ## AI use
 
-<One sentence: see AI_USE_LOG.md. Say what AI was used for and how you checked it.>
+See [AI_USE_LOG.md](AI_USE_LOG.md) for full details; AI tools were used to explain assignment concepts, plan git commits, review code, and draft/debug unit tests, and all outputs were verified locally using `python -m pytest`, `ruff check src tests`, and manual checks against the assignment docstrings.
