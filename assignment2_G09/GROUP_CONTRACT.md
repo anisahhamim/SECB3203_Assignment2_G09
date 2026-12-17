@@ -6,12 +6,11 @@ Complete this file in the first week, commit it, and do not delete the headings.
 
 ## 1. Group and members
 
-- Group ID: <for example G07>
-- Member 1: <full name>, <matric number>, <role for the first two weeks>
-- Member 2: <full name>, <matric number>, <role for the first two weeks>
-- Member 3: <full name>, <matric number>, <role for the first two weeks>
-- Member 4: <full name>, <matric number>, <role for the first two weeks>
-
+- Group ID: G03
+- Member 1: Nur Anisah Solehah Binti Mohd Hamim, A24CS0157, Implementer & Exporter (T1 & T5: cleaning, ExpressionDataset class, CSV export)
+- Member 2: <full name>, <matric number>, Implementer (T2 & T3: metadata merging, group summary, gene filtering)
+- Member 3: <full name>, <matric number>, Implementer & Tester (T3 & T4: NumPy normalisation, Welch t ranking, hand calculation test)
+- Member 4: <full name>, <matric number>, Coordinator, Analyst & Reviewer (T6, T7, T8: pipeline execution, interpretation.md, README, logs)
 ## 2. Roles
 
 Suggested roles: coordinator (keeps the plan and the issue list), analyst (docs/interpretation.md and the
