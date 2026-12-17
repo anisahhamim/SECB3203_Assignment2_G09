@@ -2,8 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from a2_expression import ExpressionDataset, counts_to_dataset
-
+from a2_expression import ExpressionDataset, clean_expression, counts_to_dataset, gene_columns
 
 def _four_sample_ds():
     """Two controls, two treated — the shape every test below uses."""
