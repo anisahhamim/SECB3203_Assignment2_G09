@@ -139,14 +139,15 @@ class ExpressionDataset:
         if not np.any(mask):
             raise ValueError("no gene passes the filter")
 
-        kept_genes = [gene for gene, keep in zip(self.genes, mask) if keep]
+        kept_genes = [gene for gene, keep in zip(self.genes, mask, strict=True) if keep]
         kept_values = m[mask, :]
 
+        src = self.table
         table = pd.DataFrame(kept_values.T, columns=kept_genes)
         table.insert(0, "sample", self.samples)
-        table.insert(1, "condition", self.table["condition"].tolist())
-        
-        return ExpressionDataset(table, scale="raw")
+        table.insert(1, "condition", src["condition"].tolist())
+
+        return ExpressionDataset(table, scale="raw", cleaning_log=self.cleaning_log)
 
     def with_metadata(self, metadata: pd.DataFrame) -> pd.DataFrame:
         """Merge sample metadata onto the table (one row per sample on both sides).
@@ -194,13 +195,12 @@ class ExpressionDataset:
         std = grouped[genes].std(ddof=1)
         count = grouped[genes].count()
 
-        mean.columns = [f"{gene}_mean" for gene in genes]
-        std.columns = [f"{gene}_std" for gene in genes]
-        count.columns = [f"{gene}_count" for gene in genes]
-
-        out = pd.concat([mean, std, count], axis=1)
-        out.index.name = by
-        return out.reset_index()
+        out = pd.DataFrame({by: mean.index.to_numpy()})
+        for gene in genes:
+            out[f"{gene}_mean"] = mean[gene].to_numpy()
+            out[f"{gene}_std"] = std[gene].to_numpy()
+            out[f"{gene}_count"] = count[gene].to_numpy()
+        return out.reset_index(drop=True)
 
     def rank_genes(self, top_n: int | None = None) -> pd.DataFrame:
         """Rank genes by |Welch t| (treated versus control), largest first, ties by gene name.
