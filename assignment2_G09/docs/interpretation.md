@@ -6,7 +6,12 @@ This file is marked by the lecturer. Group ID: G09
 
 ## 1. What the cleaning did
 
-Copy your cleaning log here (rows_in, rows_out, duplicates_removed, invalid_removed, missing_filled).
+Based on the cleaning log:
+rows_in = 41
+rows_out = 39
+duplicates_removed = 1
+missing_filled = 1
+The cleaning decision that could change the results most is when we drop a row for one negative value. For example, 
 Which ONE cleaning decision could change the results most (for example how duplicates are resolved or how gaps are filled), and why?
 
 ## 2. The cleaned expression table
