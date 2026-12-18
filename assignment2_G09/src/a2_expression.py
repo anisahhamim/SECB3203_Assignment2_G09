@@ -21,7 +21,7 @@ CLI_ARGUMENTS = 2
 
 def gene_columns(df: pd.DataFrame) -> list[str]:
     """Names of the gene columns (they start with GENE_PREFIX), in table order."""
-    raise NotImplementedError("TODO: implement gene_columns")
+    return [c for c in df.columns if str(c).startswith(GENE_PREFIX)]
 
 
 def clean_expression(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
@@ -37,7 +37,17 @@ def clean_expression(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
     Rows stay in file order. The log has the keys rows_in, rows_out, duplicates_removed,
     invalid_removed and missing_filled (all ints).
     """
-    raise NotImplementedError("TODO: implement clean_expression")
+    df = raw.copy()
+    rows_in = len(df)
+    genes = gene_columns(df)
+    df["sample"] = df["sample"].astype(str).str.strip().str.upper()
+    df["condition"] = df["condition"].astype(str).str.strip().str.lower()
+    for i in genes:
+        df[i] = pd.to_numeric(df[i], errors = "coerce")
+    n_missing = df[genes].isna().sum(axis=1)
+    df["_miss"] = n_missing
+    df["_order"] = range(len(df))
+    best = df.sort_values(["sample", "_miss", 
 
 
 class ExpressionDataset:
