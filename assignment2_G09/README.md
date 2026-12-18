@@ -5,7 +5,7 @@
 
 ## Group
 
-- Group ID: <your group id>
+- Group ID: G09
 - Members: <full name (matric)>, <full name (matric)>, <full name (matric)>
 
 ## What this project does
@@ -73,7 +73,7 @@ See [docs/interpretation.md](docs/interpretation.md) for the full analysis. The 
 | Nur Anisah Solehah Binti Mohd Hamim | `gene_columns`, `clean_expression`, `ExpressionDataset` validation/properties/`matrix`/`to_csv`, `export_ranking`, Member 1 unit tests, `GROUP_CONTRACT.md`, `AI_USE_LOG.md` | <number> |
 | Fakhira Anisa | `with_metadata`, `group_summary`, `counts_to_dataset`, `filter_genes`, Member 2 unit tests | <number> |
 | <Member 3 name> | `cpm`, `log2`, `zscore`, `rank_genes`, Member 3 unit tests | <number> |
-| <Member 4 name> | Pipeline execution (`results/`), `docs/interpretation.md`, final `README.md` | <number> |
+| Batrisyia Amani Binti Khairun Haled | Pipeline execution (`results/`), `docs/interpretation.md`, final `README.md` | <number> |
 
 ## AI use
 
