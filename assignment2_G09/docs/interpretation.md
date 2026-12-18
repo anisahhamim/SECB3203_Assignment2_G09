@@ -11,7 +11,7 @@ Based on the cleaning log:
 - nrows_out = 39
 - duplicates_removed = 1
 - missing_filled = 1
-- The cleaning decision that could change the results most is when we drop a row for one negative value. For example, 
+The cleaning decision that could change the results most is when we drop a row for one negative value. For example, 
 Which ONE cleaning decision could change the results most (for example how duplicates are resolved or how gaps are filled), and why?
 
 ## 2. The cleaned expression table
