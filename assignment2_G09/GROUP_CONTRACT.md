@@ -10,7 +10,7 @@ Complete this file in the first week, commit it, and do not delete the headings.
 - Member 1: Nur Anisah Solehah Binti Mohd Hamim, A24CS0157, Implementer & Exporter (T1 & T5: cleaning, ExpressionDataset class, CSV export)
 - Member 2: <full name>, <matric number>, Implementer (T2 & T3: metadata merging, group summary, gene filtering)
 - Member 3: <full name>, <matric number>, Implementer & Tester (T3 & T4: NumPy normalisation, Welch t ranking, hand calculation test)
-- Member 4: <full name>, <matric number>, Coordinator, Analyst & Reviewer (T6, T7, T8: pipeline execution, interpretation.md, README, logs)
+- Member 4: Batrisyia Amani Binti Khairun Haled, A24CS0054, Coordinator, Analyst & Reviewer (T6, T7, T8: pipeline execution, interpretation.md, README, logs)
 ## 2. Roles
 
 Suggested roles: coordinator (keeps the plan and the issue list), analyst (docs/interpretation.md and the
@@ -50,4 +50,4 @@ explain every line, and signs the log and this contract. We never give an AI too
 - Signed: <full name>, <matric number>, <date>
 - Signed: FAKHIRA ANISA BINTI MOHD RADZI, A24CS0070, 18 Dec 2026
 - Signed: <full name>, <matric number>, <date>
-- Signed: <full name>, <matric number>, <date>
+- Signed: BATRISYIA AMANI BINTI KHAIRUN HALED, A24CS0054, 18 Dec 2026
