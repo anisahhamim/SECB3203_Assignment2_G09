@@ -49,7 +49,7 @@ def clean_expression(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
     df["_order"] = range(len(df))
     best = df.sort_values(["sample", "_miss", "_order"]).drop_duplicates("sample", keep = "first")
     df = best.sort.values("_order")
-    duplicates_removed = rows_in = len(df)
+    duplicates_removed = rows_in - len(df)
     before = len(df)
     bad = (df[genes] < 0).any(axis=1) | ~df["condition"].isin(CONDITIONS)
     df = df[~bad]
@@ -85,7 +85,7 @@ class ExpressionDataset:
             raise TypeError("Check table's format. Table must be a pandas DataFrame")
         if scale not in SCALES:
             raise ValueError(f"Check scale. Scale must be one of {SCALES}")
-        for col in ("sample", "comdition):
+        for col in ("sample", "condition):
             if col not in table.columns:
                 raise ValueError(f"Check column. Table has no '{col}' column")
         genes = gene_columns(table)
@@ -144,7 +144,7 @@ class ExpressionDataset:
 
     def matrix(self) -> np.ndarray:
         """Float array with one row per gene and one column per sample (a copy)."""
-         return self._table[self.genes].to_numpy(dtype=float).T.copy()
+        return self._table[self.genes].to_numpy(dtype=float).T.copy()
 
     def _rebuild(self, values: np.ndarray, scale: str) -> "ExpressionDataset":
         table = self.table
