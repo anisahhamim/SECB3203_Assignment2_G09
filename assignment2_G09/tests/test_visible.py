@@ -46,4 +46,6 @@ def test_cpm_columns_add_up_to_one_million():
 
 def test_rank_genes_has_the_expected_columns():
     ranking = ExpressionDataset(table()).rank_genes()
-    assert list(ranking.columns) == ["rank", "gene", "mean_treated", "mean_control", "log2_fold_change", "t_stat"]
+    assert list(ranking.columns) == [
+        "rank", "gene", "mean_treated", "mean_control", "log2_fold_change", "t_stat",
+    ]
