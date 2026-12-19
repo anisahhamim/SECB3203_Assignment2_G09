@@ -158,8 +158,10 @@ class ExpressionDataset:
         s = self.matrix()
         totals = s.sum(axis=0, keepdims=True)
         if np.any(totals == 0):
-            raise ValueError("Error! Sample total count = 0!")
-        return self._rebuild(s / totals * CPM_FACTOR, "cpm")
+            raise ValueError("Sample total count cannot be zero")
+        return self._rebuild(
+            s / totals * CPM_FACTOR, "cpm"
+        )
 
     def log2(self, pseudocount: float = 1.0) -> "ExpressionDataset":
         """log2(value + pseudocount). Needs scale 'raw' or 'cpm'; pseudocount must be > 0."""
