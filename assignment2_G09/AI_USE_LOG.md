@@ -3,15 +3,15 @@
 <!-- SECB3203 prompt log. Policy: PROPOSED - for approval by the SECB3203 course team before circulation to students. Fill in, then run: python tools/check_ai_log.py AI_USE_LOG.md --assessment <key> -->
 
 - Course: SECB3203
-- Assessment: <ASSIGNMENT 2>
-- Student name: <full name>
-- Matric no: <matric>
-- Group ID: <G09>
-- AI level: <0, 1 or 2 - see the assessment brief>
+- Assessment: ASSIGNMENT 2
+- Student name: Nur Anisah Solehah, Fakhira Anisa, Mindy Ng Yu Fang, Batrisyia Amani
+- Matric no: A24CS0157, A24CS0070, A24CS0267, A24CS0054
+- Group ID: G09
+- AI level: 2
 - Tools cited: 
     - Member 1: Google (2026). Gemini. Retrieved 18 December 2026 from https://gemini.google.com
     - Member 2: DeepSeek (2026). DeepSeek-V4.1-Flash. Retrieved 18 December 2026 from https://www.deepseek.com
-    - Member 3:
+    - Member 3:OpenAI (2026). ChatGPT (GPT-6). Retrieved 19 December 2026 from https://chatgpt.com
     - Member 4:
 
 ## Declaration (tick exactly one)
@@ -19,7 +19,7 @@
 - [ ] NIL RETURN: I did not use any generative AI tool for this assessment.
 - [X] I used AI. Every interaction that influenced my work is logged below. The log is true and complete.
 
-## Entry 1 - Member 1 (NUR ANISAH SOLEHAH BINTI MOHD HAMIM)
+## Entry 1 - Member 1: NUR ANISAH SOLEHAH BINTI MOHD HAMIM
 
 - Date: 18 December 2026
 - Tool: Google (2026). Gemini. Retrieved 18 December 2026 from https://gemini.google.com
@@ -30,7 +30,7 @@
 - My change: Followed the commit plan to organize my work into small commits while adapting the Group ID, member roles, and commit messages to match our repository.
 - Used in: Overall workflow, `GROUP_CONTRACT.md`, and `src/a2_expression.py` commit history.
 
-## Entry 2 - Member 1 (NUR ANISAH SOLEHAH BINTI MOHD HAMIM)
+## Entry 2 - Member 1: NUR ANISAH SOLEHAH BINTI MOHD HAMIM
 
 - Date: 18 December 2026
 - Tool: Google (2026). Gemini. Retrieved 18 December 2026 from https://gemini.google.com
@@ -82,3 +82,43 @@
 - Verified by: Ran `python -m pytest` in terminal
 - My change: Accept all the changes and understanding it.
 - Used in: `src/a2_expression.py`
+
+## Entry 7 - Member 3: MINDY NG YU FANG
+- Date: 19 December 2026, 1:44pm
+- Tool: OpenAI (2026). ChatGPT (GPT-6). Retrieved 19 December 2026 from https://chatgpt.com
+- Purpose: explan and guide
+- Prompt: Guide me step-by-step to complete Task T3 and T4 as Member 3.
+- Output: Explained how cpm(), log2(), zscore() and rank_genes() work, including NumPy axis, broadcasting, boolean masks, log2 fold change and Welch's t-statistic.
+- Verified by: Compared the explanation with the assignment requirements and ran successfully.
+- My change: Reviewed and adapted the implementation to my existing code and made sure I understood the functions.
+- Used in: src/a2_expression.py
+
+## Entry 8 - Member 3: MINDY NG YU FANG
+- Date: 19 December 2026, 2:36pm
+- Tool: OpenAI (2026). ChatGPT (GPT-6). Retrieved 19 December 2026 from https://chatgpt.com
+- Purpose: debug
+- Prompt: Help me check and debug my rank_genes() implementation. Guide me on how to fix the code without changing other members functions.
+- Output: Explained the ranking calculation, identified the importance of calculating the Welch denominator and t-statistic for both raw/CPM and log2 scales, and explained how to handle a zero denominator.
+- Verified by: Ran py -m pytest results to check the tests.
+- My change: Reviewed and corrected the ranking calculation to ensure that the Welch t-statistic was calculated outside the scale-specific log2 fold change condition.
+- Used in: src/a2_expression.py
+
+## Entry 9 - Member 3: MINDY NG YU FANG
+- Date: 19 December 2026, 3:48pm
+- Tool: OpenAI (2026). ChatGPT (GPT-6). Retrieved 19 December 2026 from https://chatgpt.com
+- Purpose: guide
+- Prompt: Help me calculate the Welch t-statistic and log2 fold change by hand using a small dataset, then guide me pytest unit test to check whether my rank_genes() function returns the correct results.
+- Output: Provided a small example with control values (2, 4) and treated values (6, 8). The expected control mean was 3, treated mean was 7, log2 fold change was approximately 1.2223924213, and Welch's t-statistic was approximately 2.8284271247. Also provided a pytest test using pytest.approx.
+- Verified by: Added the hand-calculation test to tests/test_a2_expression.py and ran py -m pytest. All 21 tests passed. Also ran ruff check src and confirmed that all checks passed.
+- My change: Added test_rank_genes_hand_calculation() to verify the gene ranking calculation using manually calculated expected values.
+- Used in: tests/test_a2_expression.py
+
+## Entry 10 - Member 3: MINDY NG YU FANG
+- Date: 19 December 2026, 4:16pm
+- Tool: OpenAI (2026). ChatGPT (GPT-6). Retrieved 19 December 2026 from https://chatgpt.com
+- Purpose: debug
+- Prompt: Help me review and debug the complete Assignment 2 code after all four members have integrated their work. Check for errors, explain the problems step-by-step and guide me on how to fix them without affecting other members implementations.
+- Output: Reviewed the integrated code, explained potential logic and implementation issues and provided guidance on fixing errors while maintaining the assignment requirements.
+- Verified by: Ran py -m pytest, ruff check src, and py src/a2_expression.py data results. All 21 tests passed, Ruff reported no issues, and the pipeline executed successfully.
+- My change: Followed the debugging guidance, checked the integrated code and verified that the complete pipeline worked correctly.
+- Used in: src/a2_expression.py, tests/test_a2_expression.py, and results/
