@@ -52,8 +52,11 @@ The treated group looks different. But with only samples per group, this does no
 
 ## 5. Two tables, two answers
 
-The cleaned expression table has many more samples per group than the counts table. How should that change how much you trust each ranking?
+The cleaned expression table has 18 controls and 21 treated samples, while the counts table has only 4 per group. Thus, the expression ranking is more reliable because its means and standard deviations are more stable. The counts ranking is more fragile since one unusual sample can change a mean of 4 values, even though gene_05 has a very large t. The two tables also use different genes and scales, so their rankings should not be compared gene by gene.
 
 ## 6. Limits of this work
 
-Name at least two limits (data, method, code) and one thing a reviewer should NOT conclude from your results.
+Data: Both tables are synthetic, and the counts table has only 8 samples.
+<br>Method: Genes are ranked only by Welch t and fold change, with no p-values, no FDR correction and no batch adjustment. The counts table's control/treated labels are assigned by column position.
+<br>Code: Cleaning removes a whole row for one negative value and fills gaps with the median, which are simple choices.
+<br>A reviewer should NOT conclude that gene_05 or gene_D is a proven treatment effect or a real biomarker from these results.
