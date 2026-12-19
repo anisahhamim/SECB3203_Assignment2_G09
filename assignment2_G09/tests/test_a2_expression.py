@@ -241,3 +241,34 @@ def test_to_csv_and_export_ranking(tmp_path):
     rank_path = export_ranking(ranking, tmp_path / "nested" / "rank.csv", decimals=2)
     written = pd.read_csv(rank_path)
     assert written.loc[0, "t_stat"] == 2.35
+
+# --- Member 3 tests: hand-calculated gene ranking ---
+def test_rank_genes_hand_calculation():
+    """Check log2 fold change and Welch t-statistic by hand."""
+
+    table = pd.DataFrame({
+        "sample": ["S1", "S2", "S3", "S4"],
+        "condition": ["control", "control", "treated", "treated"],
+        "gene_A": [2.0, 4.0, 6.0, 8.0],
+    })
+
+    ds = ExpressionDataset(table)
+    ranking = ds.rank_genes()
+
+    result = ranking.iloc[0]
+
+    # Check group means
+    assert result["mean_control"] == pytest.approx(3.0)
+    assert result["mean_treated"] == pytest.approx(7.0)
+
+    # Check log2 fold change
+    assert result["log2_fold_change"] == pytest.approx(
+        1.222392421336448
+    )
+
+    # Check Welch's t-statistic
+    assert result["t_stat"] == pytest.approx(2.8284271247461903)
+
+    # Check ranking information
+    assert result["gene"] == "gene_A"
+    assert result["rank"] == 1
