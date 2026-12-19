@@ -70,7 +70,7 @@ See [docs/interpretation.md](docs/interpretation.md) for the full analysis. The 
 
 | Member | Main contributions | Commits |
 |---|---|---|
-| Nur Anisah Solehah Binti Mohd Hamim | `gene_columns`, `clean_expression`, `ExpressionDataset` validation/properties/`matrix`/`to_csv`, `export_ranking`, Member 1 unit tests, `GROUP_CONTRACT.md`, `AI_USE_LOG.md` | <number> |
+| Nur Anisah Solehah Binti Mohd Hamim | `gene_columns`, `clean_expression`, `ExpressionDataset` validation/properties/`matrix`/`to_csv`, `export_ranking`, Member 1 unit tests, `GROUP_CONTRACT.md`, `AI_USE_LOG.md` | 10 commits |
 | Fakhira Anisa | `with_metadata`, `group_summary`, `counts_to_dataset`, `filter_genes`, Member 2 unit tests | <number> |
 | Mindy Ng Yu Fang | `cpm`, `log2`, `zscore`, `rank_genes`, Member 3 unit tests, `GROUP_CONTRACT.md`, `AI_USE_LOG.md` | <number> |
 | Batrisyia Amani Binti Khairun Haled | Pipeline execution (`results/`), `docs/interpretation.md`, final `README.md` | <number> |
