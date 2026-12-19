@@ -15,13 +15,29 @@ Based on the cleaning log:
 
 ## 2. The cleaned expression table
 
-From results/group_summary.csv: which gene differs most between treated and control (difference of the two group means)?
-Give the two means and the difference. Then look at results/group_summary_batch.csv: do the batches look balanced? What would you check next?
+Gene differs most between treated and control: gene_D
+<br>The two means: 
+- treated mean: 4.3952
+- control mean: 7.6778
+<br>Difference = treated mean - control mean
+<br>Difference = -3.2826
+<br><br>The batches are not perfectly balanced:
+- B1: 8 controls and 6 treated
+- B2: 5 controls and 8 treated
+- B3: 5 controls and 7 treated
+<br><br>Next I would compare treated and control samples within each batch, to see whether the differences between batches are real or just caused by the uneven number of treated and control samples.
 
 ## 3. The counts pipeline
 
-Give the number of genes before and after your CPM filter (min_cpm and min_samples from your params). Why do we filter low-count genes before ranking?
-List your top three genes from results/ranking_counts.csv with log2_fold_change and t_stat. Is the gene with the largest |t| also the gene with the largest fold change? Why can the two differ?
+The CPM filter kept 19 of 20 genes. Only gene_10 was removed, because its CPM never reached 15,000. We filter low-count genes before ranking because their counts are noisy, so a small change in a few reads can give a large fold change that is not reliable.
+<br><br>Top three genes in ranking_counts.csv:
+|rank|gene|log2_fold_change|t_stat|
+|---|---|---|---|
+|1|gene_05|1.7478|36.5522|
+|2|gene_16|-0.1796|-6.5445|
+|3|gene_15|-0.1568|-6.3388|
+<br><br>Q: Is the gene with the largest |t| also the gene with the largest fold change? Why can the two differ?
+<br>A: Yes, gene_05 has both the largest |t| and the largest fold change. The two measures can still differ because the t-statistic also takes the spread within each group into account, so a small but consistent change can score higher than a bigger one.
 
 ## 4. A large fold change with few samples
 
