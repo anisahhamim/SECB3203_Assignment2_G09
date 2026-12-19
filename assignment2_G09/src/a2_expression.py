@@ -181,12 +181,22 @@ class ExpressionDataset:
         A gene with zero variance becomes all 0.0. ValueError if already scale 'zscore'.
         """
         if self._scale == "zscore":
-            raise ValueError("zscore already exist")
+            raise ValueError("zscore already exists")
+
         m = self.matrix()
+        
         mean = m.mean(axis=1, keepdims=True)
+
         std = m.std(axis=1, ddof=0, keepdims=True)
+
         safe = np.where(std == 0, 1.0, std)
-        z = np.where(std == 0, 0.0, (m - mean) / safe)
+
+        z = np.where(
+            std == 0,
+            0.0,
+            (m - mean) / safe
+        )
+
         return self._rebuild(z, "zscore")
 
     def filter_genes(self, min_cpm: float, min_samples: int) -> "ExpressionDataset":
