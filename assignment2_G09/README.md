@@ -6,7 +6,7 @@
 ## Group
 
 - Group ID: G09
-- Members: Nur Anisah Solehah, Fakhira Anisa, Mindy Ng, Batrisyia Amani
+- Members: Nur Anisah Solehah, Fakhira Anisa, Mindy Ng Yu Fang, Batrisyia Amani
 
 ## What this project does
 
@@ -72,7 +72,7 @@ See [docs/interpretation.md](docs/interpretation.md) for the full analysis. The 
 |---|---|---|
 | Nur Anisah Solehah Binti Mohd Hamim | `gene_columns`, `clean_expression`, `ExpressionDataset` validation/properties/`matrix`/`to_csv`, `export_ranking`, Member 1 unit tests, `GROUP_CONTRACT.md`, `AI_USE_LOG.md` | <number> |
 | Fakhira Anisa | `with_metadata`, `group_summary`, `counts_to_dataset`, `filter_genes`, Member 2 unit tests | <number> |
-| <Member 3 name> | `cpm`, `log2`, `zscore`, `rank_genes`, Member 3 unit tests | <number> |
+| Mindy Ng Yu Fang | `cpm`, `log2`, `zscore`, `rank_genes`, Member 3 unit tests, `GROUP_CONTRACT.md`, `AI_USE_LOG.md` | <number> |
 | Batrisyia Amani Binti Khairun Haled | Pipeline execution (`results/`), `docs/interpretation.md`, final `README.md` | <number> |
 
 ## AI use

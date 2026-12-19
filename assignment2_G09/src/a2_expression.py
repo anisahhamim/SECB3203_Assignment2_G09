@@ -85,7 +85,7 @@ class ExpressionDataset:
             raise TypeError("Check table's format. Table must be a pandas DataFrame")
         if scale not in SCALES:
             raise ValueError(f"Check scale. Scale must be one of {SCALES}")
-        for col in ("sample", "condition):
+        for col in ("sample", "condition"):
             if col not in table.columns:
                 raise ValueError(f"Check column. Table has no '{col}' column")
         genes = gene_columns(table)
