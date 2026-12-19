@@ -1,0 +1,4 @@
+batch,gene_A_mean,gene_A_std,gene_A_count,gene_B_mean,gene_B_std,gene_B_count,gene_C_mean,gene_C_std,gene_C_count,gene_D_mean,gene_D_std,gene_D_count
+B1,4.3214,1.506,14,6.0857,1.3711,14,5.4,1.5986,14,6.3929,1.9113,14
+B2,4.6346,0.6575,13,6.1231,1.2937,13,4.4154,1.3253,13,5.4385,1.9615,13
+B3,5.0,1.107,12,6.0333,1.2579,12,4.4417,1.4368,12,5.8583,2.1458,12
