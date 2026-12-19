@@ -42,9 +42,11 @@ Q: Is the gene with the largest '|t|' also the gene with the largest fold change
 
 ## 4. A large fold change with few samples
 
-Your counts data have only 4 samples per group. Your top gene has a large log2 fold change.
-What does that tell you, and what does it NOT tell you? Mention (a) how stable a mean of 4 values is, (b) what the t-statistic adds,
-(c) why a p-value and a correction for many genes are not in this toolkit and why that matters, and (d) what you would do next.
+The treated group looks different. But with only samples per group, this does not prove the treatment caused it.
+<br>(a) A mean of 4 values is not very stable. One unusual sample can shift it a lot, so the fold change could easily be too big or too small.
+<br>(b) The t-statistic adds comparison of the difference between the groups to the spread inside each group.
+<br>(c) P-value and a correction for many genes are not in this toolkit is because the toolkit only ranks genes and is NumPy-only, so it does not turn t into a p-value or correct for testing many genes. This matters because without them, we cannot tell a real effect from chance. With 19 genes tested, some will look strong by luck, so we cannot call any gene significant.
+<br>(d) We will collect more samples, add a p-value and an FDR correction, and check the raw counts to make sure one sample is not driving the result.
 
 ## 5. Two tables, two answers
 
