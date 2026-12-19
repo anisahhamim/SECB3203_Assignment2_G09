@@ -302,52 +302,78 @@ class ExpressionDataset:
                 or a group mean is not positive when a ratio is needed.
         """
         if self._scale == "zscore":
-            raise ValueError("Error! rank_genes cannot use scale 'zscore'!")
+            raise ValueError("rank_genes cannot use zscore")
+
         if top_n is not None and top_n < 1:
             raise ValueError("top_n must be at least 1")
+
+        # Get condition labels and expression matrix
         cond = self._table["condition"].to_numpy()
         m = self.matrix()
-        t_mask, c_mask = cond == "treated", cond == "control"
-        n_t, n_c = int(t_mask.sum()), int(c_mask.sum())
+
+        # Boolean masks for the two groups
+        t_mask = cond == "treated"
+        c_mask = cond == "control"
+
+        n_t = int(t_mask.sum())
+        n_c = int(c_mask.sum())
+
         if n_t < 2 or n_c < 2:
-            raise ValueError("At least 2 samples are needed!")
-        mt, mc = m[:, t_mask].mean(axis=1), m[:, c_mask].mean(axis=1)
-        vt, vc = m[:, t_mask].var(axis=1, ddof=1), m[:, c_mask].var(axis=1, ddof=1)
+            raise ValueError("At least 2 samples are needed")
+
+        # Calculate group means
+        mt = m[:, t_mask].mean(axis=1)
+        mc = m[:, c_mask].mean(axis=1)
+
+        # Calculate sample variances
+        vt = m[:, t_mask].var(axis=1, ddof=1)
+        vc = m[:, c_mask].var(axis=1, ddof=1)
+
+        # Calculate log2 fold change
         if self._scale == "log2":
             lfc = mt - mc
         else:
             if np.any(mt <= 0) or np.any(mc <= 0):
-                raise ValueError("A mean must be positive to compute the ratio")
+                raise ValueError("Group means must be positive")
             lfc = np.log2(mt / mc)
 
+        # Calculate Welch t-statistic
         den = np.sqrt(vt / n_t + vc / n_c)
-
         difference = mt - mc
 
         t = np.zeros_like(difference, dtype=float)
+        np.divide(difference, den, out=t, where=den != 0)
 
-        np.divide(
-            difference,
-            den,
-            out=t,
-            where=den != 0
-        )
-        out = pd.DataFrame(
-            {"gene": self.genes, "mean_treated": mt, "mean_control": mc,
-             "log2_fold_change": lfc, "t_stat": t}
-        )
+        # Create ranking table
+        out = pd.DataFrame({
+            "gene": self.genes,
+            "mean_treated": mt,
+            "mean_control": mc,
+            "log2_fold_change": lfc,
+            "t_stat": t
+        })
+
+        # Sort by absolute t-statistic, then gene name
         out["_abs"] = out["t_stat"].abs()
-        out = out.sort_values(["_abs", "gene"], ascending=[False, True]).drop(columns="_abs")
+        out = out.sort_values(
+            ["_abs", "gene"],
+            ascending=[False, True]
+        ).drop(columns="_abs")
+
         out = out.reset_index(drop=True)
         out.insert(0, "rank", range(1, len(out) + 1))
-        return out if top_n is None else out.head(top_n).reset_index(drop=True)
 
-    def to_csv(self, path) -> Path:
-        """Write the table to a CSV file (no index column); parent folders are created."""
-        path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        self._table.to_csv(path, index=False)
-        return path
+        if top_n is not None:
+            out = out.head(top_n).reset_index(drop=True)
+
+        return out
+
+def to_csv(self, path) -> Path:
+    """Write the table to a CSV file (no index column); parent folders are created."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    self._table.to_csv(path, index=False)
+    return path
 
 
 def counts_to_dataset(counts: pd.DataFrame) -> ExpressionDataset:
