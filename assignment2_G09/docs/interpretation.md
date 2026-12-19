@@ -36,8 +36,8 @@ The CPM filter kept 19 of 20 genes. Only gene_10 was removed, because its CPM ne
 |1|gene_05|1.7478|36.5522|
 |2|gene_16|-0.1796|-6.5445|
 |3|gene_15|-0.1568|-6.3388|
-Q: Is the gene with the largest |t| also the gene with the largest fold change? Why can the two differ?
-<br>A: Yes, gene_05 has both the largest |t| and the largest fold change. The two measures can still differ because the t-statistic also takes the spread within each group into account, so a small but consistent change can score higher than a bigger one.
+Q: Is the gene with the largest '|t|' also the gene with the largest fold change? Why can the two differ?
+<br>A: Yes, gene_05 has both the largest '|t|' and the largest fold change. The two measures can still differ because the t-statistic also takes the spread within each group into account, so a small but consistent change can score higher than a bigger one.
 
 ## 4. A large fold change with few samples
 
