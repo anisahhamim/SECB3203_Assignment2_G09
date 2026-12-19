@@ -48,7 +48,7 @@ def clean_expression(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
     df["_miss"] = n_missing
     df["_order"] = range(len(df))
     best = df.sort_values(["sample", "_miss", "_order"]).drop_duplicates("sample", keep = "first")
-    df = best.sort.values("_order")
+    df = best.sort_values("_order")
     duplicates_removed = rows_in - len(df)
     before = len(df)
     bad = (df[genes] < 0).any(axis=1) | ~df["condition"].isin(CONDITIONS)
@@ -174,7 +174,7 @@ class ExpressionDataset:
         return self._rebuild(
             np.log2(self.matrix() + pseudocount), "log2"
         )
-    
+
     def zscore(self) -> "ExpressionDataset":
         """Standardise each gene across samples (population std, ddof=0).
 
@@ -184,17 +184,17 @@ class ExpressionDataset:
             raise ValueError("zscore already exists")
 
         m = self.matrix()
-        
-        mean = m.mean(axis=1, keepdims=True)
 
+        mean = m.mean(axis=1, keepdims=True)
         std = m.std(axis=1, ddof=0, keepdims=True)
 
-        safe = np.where(std == 0, 1.0, std)
+        z = np.zeros_like(m, dtype=float)
 
-        z = np.where(
-            std == 0,
-            0.0,
-            (m - mean) / safe
+        np.divide(
+            m - mean,
+            std,
+            out=z,
+            where=std != 0
         )
 
         return self._rebuild(z, "zscore")
@@ -319,8 +319,18 @@ class ExpressionDataset:
             if np.any(mt <= 0) or np.any(mc <= 0):
                 raise ValueError("A mean must be positive to compute the ratio")
             lfc = np.log2(mt / mc)
-        den = np.sqrt(vt / n_t + vc / n_c)
-        t = np.where(den == 0, 0.0, (mt - mc) / np.where(den == 0, 1.0, den))
+            den = np.sqrt(vt / n_t + vc / n_c)
+
+            difference = mt - mc
+
+            t = np.zeros_like(difference, dtype=float)
+
+            np.divide(
+                difference,
+                den,
+                out=t,
+                where=den != 0
+            )
         out = pd.DataFrame(
             {"gene": self.genes, "mean_treated": mt, "mean_control": mc,
              "log2_fold_change": lfc, "t_stat": t}
