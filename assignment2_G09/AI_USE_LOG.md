@@ -62,3 +62,13 @@
 - Verified by: Ran `python -m pytest tests/test_a2_expression.py --collect-only -q` — all tests collect.
 - My change: I rejected few tests and rewrote the first version of test_group_summary_by_condition because the AI's version asserted `summary.index == {"control", "treated"}` — but group_summary returns a DataFrame with condition as a column, not the index.
 - Used in: tests/test_a2_expression.py
+
+## Entry 5 - Member 4: BATRISYIA AMANI BINTI KHAIRUN HALED
+- Date: 18 December 2026
+- Tool: Google (2026). Gemini. Retrieved 18 December 2026 from https://gemini.google.com
+- Purpose: explaining the task
+- Prompt: as member 4 of the group, what i need to understand to get this task done
+- Output: To do your part, you need to understand what the pipeline does, what the cleaning log means, how to read the rankings, why 4 samples per group is a weak basis, and how to use Git.
+- Verified by: SECB3203_assignment2_student docs file and initial `README.md`
+- My change: Understanding all the listed output before and during completing the tasks.
+- Used in: `src/a2_expression.py` and `docs/interpertation.py`
