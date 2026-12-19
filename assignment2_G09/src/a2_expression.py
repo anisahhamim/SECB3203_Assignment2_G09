@@ -319,18 +319,19 @@ class ExpressionDataset:
             if np.any(mt <= 0) or np.any(mc <= 0):
                 raise ValueError("A mean must be positive to compute the ratio")
             lfc = np.log2(mt / mc)
-            den = np.sqrt(vt / n_t + vc / n_c)
 
-            difference = mt - mc
+        den = np.sqrt(vt / n_t + vc / n_c)
 
-            t = np.zeros_like(difference, dtype=float)
+        difference = mt - mc
 
-            np.divide(
-                difference,
-                den,
-                out=t,
-                where=den != 0
-            )
+        t = np.zeros_like(difference, dtype=float)
+
+        np.divide(
+            difference,
+            den,
+            out=t,
+            where=den != 0
+        )
         out = pd.DataFrame(
             {"gene": self.genes, "mean_treated": mt, "mean_control": mc,
              "log2_fold_change": lfc, "t_stat": t}
