@@ -78,7 +78,7 @@
 - Tool: Google (2026). Gemini. Retrieved 18 December 2026 from https://gemini.google.com
 - Purpose: finding error
 - Prompt: spot error in my code, and how i can fix it
-- Output: To do your part, you need to understand what the pipeline does, what the cleaning log means, how to read the rankings, why 4 samples per group is a weak basis, and how to use Git.
-- Verified by: SECB3203_assignment2_student docs file and initial `README.md`
-- My change: Understanding all the listed output before and during completing the tasks.
-- Used in: `src/a2_expression.py` and `docs/interpretation.py`
+- Output: logic error at line 54, syntax error at line 87 and 144.
+- Verified by: Ran `python -m pytest` in terminal
+- My change: Accept all the changes and understanding it.
+- Used in: `src/a2_expression.py`
