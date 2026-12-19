@@ -6,11 +6,11 @@
 ## Group
 
 - Group ID: G09
-- Members: <full name (matric)>, <full name (matric)>, <full name (matric)>
+- Members: Nur Anisah Solehah, Fakhira Anisa, Mindy Ng, Batrisyia Amani
 
 ## What this project does
 
-<Three or four sentences: what the toolkit cleans, what ExpressionDataset guarantees, what the pipeline writes.>
+The toolkit cleans a messy synthetic expression table by tidying sample ids and condition labels, turns text such as NA into missing values, removes duplicate samples and invalid rows, and fills gaps with the gene median. ExpressionDataset guarantees a validated table that is never changed after creation, with unique sample ids, valid conditions and complete numeric gene values. The pipeline writes the cleaned table, group summaries by condition and batch, two gene rankings, and a z-score table of the filtered log2(CPM) counts to results/.
 
 ## Set up
 
@@ -58,7 +58,7 @@ They are read by `main()` via `load_params()` and passed to the methods; they ar
 
 ## Results and interpretation
 
-See [docs/interpretation.md](docs/interpretation.md) for the full analysis. The top-ranked gene in `results/ranking_counts.csv` is <gene_name> (<one-sentence summary of its direction/fold change/t-stat>).
+See [docs/interpretation.md](docs/interpretation.md) for the full analysis. The top-ranked gene in `results/ranking_counts.csv` is gene_05 (higher in treated, log2 fold change 1.7478, Welch t = 36.5522).
 
 ## Limitations
 
